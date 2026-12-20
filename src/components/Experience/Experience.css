@@ -1,0 +1,44 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;          /* stacks by itself when there isn't room */
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+#my-frame {
+  position: relative;
+  flex: 1 1 280px;          /* ideal 280px, may grow to the max below */
+  max-width: 360px;
+  aspect-ratio: 1;          /* stays square at any width */
+}
+
+#me-photos {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* crops instead of squishing */
+  border-radius: 1rem;
+}
+
+/* arrows float over the photo so they never push it off-screen */
+#my-frame .arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+#my-frame .arrow:hover {
+  background: #222;
+}
+
+.arrow-left { left: 0.5rem; }
+.arrow-right { right: 0.5rem; }
+
+#main-sections {
+  flex: 1 1 300px;
+  min-width: 0;             /* lets it shrink instead of overflowing */
+  display: grid;
+  gap: var(--space-l);
+}

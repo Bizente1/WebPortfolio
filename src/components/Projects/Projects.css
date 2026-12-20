@@ -1,0 +1,12 @@
+.project-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+}
+
+.project-list .project-card {
+  flex: 1;
+  min-width: 0;             /* lets the card shrink on phones */
+  max-width: 600px;
+}

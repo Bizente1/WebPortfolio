@@ -1,17 +1,17 @@
-import Header from "./components/Header"
-import ProjectCard from "./components/ProjectCard"
-import { projects } from "./projects";
+import NavBar from "./components/NavBar/NavBar"
+import Hero from "./components/Hero/Hero"
+import Projects from "./components/Projects/Projects"
+import Experience from "./components/Experience/Experience";
 
 function App() {
   return (
-    <div>
-      <Header />
-      <main>
-        {projects.map((p) => (
-          <ProjectCard key={p.id} title={p.title} description={p.description} />     
-        ))}
-      </main>
-    </div>
+    <>
+      <NavBar />
+      <Hero />
+      <Projects />
+      <Experience />
+
+    </>
   );
 }
 
