@@ -1,39 +1,23 @@
-import { useState } from "react";
 import ProjectCard from "../ProjectCard/ProjectCard";
+import Sections from "../Parts/Sections";
+import Carousel from "../Parts/Carousel";
 import { projectList } from "./projectList";
-import "./Projects.css";
+import SectionScrollArrows from "../Parts/SectionScrollArrow"
 
 function Projects() {
-  const [index, setIndex] = useState(0);
-
-  const total = projectList.length;
-  const current = projectList[index];
-
-  const goPrev = () => setIndex((index - 1 + total) % total);
-  const goNext = () => setIndex((index + 1) % total);
-
   return (
-    <section id="projects" className="section">
-      <div className="container">
+    <Sections id="projects">
+      <div className="mx-auto mb-s flex w-[min(80vw,56rem,calc(60dvh*5/7))] flex-wrap items-baseline gap-x-m gap-y-xs text-[#f1ece4] drop-shadow-md">
         <h2>Projects</h2>
-        <div className="project-list">
-          <button className="arrow" onClick={goPrev} aria-label="Previous project">
-            &#10094;
-          </button>
-          <ProjectCard
-            key={current.id}
-            title={current.title}
-            description={current.description}
-          />
-          <button className="arrow" onClick={goNext} aria-label="Next project">
-            &#10095;
-          </button>
-        </div>
-        <p className="carousel-count">
-          {index + 1} / {total}
-        </p>
+        <p className="text-fluid--1 text-[#f1ece4]/75">A small collection of my standout projects</p>
       </div>
-    </section>
+      <Carousel aspect={5 / 7} itemLabel="project">
+        {projectList.map((project) => (
+          <ProjectCard key={project.id} title={project.title} description={project.description} className="h-full" />
+        ))}
+      </Carousel>
+    <SectionScrollArrows scrollTo={"#experience"} label={"Experience"}/>
+    </Sections>
   );
 }
 

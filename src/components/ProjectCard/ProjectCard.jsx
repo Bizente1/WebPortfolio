@@ -1,12 +1,10 @@
-import "./ProjectCard.css";
-
-function ProjectCard({ title, description }) {
+function ProjectCard({ title, description, className = "", style }) {
     return (
-        <article className="project-card">
+        <article style={style} className={`space-y-s rounded-xl border border-neutral-700 bg-white p-l ${className}`}>
             <h3>{title}</h3>
             <p>{description}</p>
         </article>
     );
 }
 
-export default ProjectCard
+export default ProjectCard;

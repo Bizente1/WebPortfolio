@@ -1,114 +1,73 @@
-/* ============ 1. TOKENS ============ */
-:root {
+@import "tailwindcss";
+
+/* ============ 1. DESIGN TOKENS ============
+   Anything in @theme becomes a Tailwind utility:
+   --text-fluid-2   -> text-fluid-2
+   --spacing-m      -> p-m, gap-m, mt-m, ...
+   --spacing-section-> py-section
+*/
+@theme {
   /* Fluid type scale (min at ~360px, max at ~1280px) */
-  --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
-  --step-0:  clamp(1.00rem, 0.95rem + 0.25vw, 1.15rem);
-  --step-1:  clamp(1.20rem, 1.10rem + 0.50vw, 1.50rem);
-  --step-2:  clamp(1.44rem, 1.25rem + 0.95vw, 2.00rem);
-  --step-3:  clamp(1.73rem, 1.40rem + 1.60vw, 2.70rem);
-  --step-4:  clamp(2.07rem, 1.50rem + 2.80vw, 3.60rem);
+  --text-fluid--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
+  --text-fluid-0: clamp(1.00rem, 0.95rem + 0.25vw, 1.15rem);
+  --text-fluid-1: clamp(1.20rem, 1.10rem + 0.50vw, 1.50rem);
+  --text-fluid-2: clamp(1.44rem, 1.25rem + 0.95vw, 2.00rem);
+  --text-fluid-3: clamp(1.73rem, 1.40rem + 1.60vw, 2.70rem);
+  --text-fluid-4: clamp(2.07rem, 1.50rem + 2.80vw, 3.60rem);
 
   /* Fluid spacing scale */
-  --space-xs: clamp(0.25rem, 0.22rem + 0.15vw, 0.375rem);
-  --space-s:  clamp(0.5rem,  0.45rem + 0.25vw, 0.75rem);
-  --space-m:  clamp(1rem,    0.90rem + 0.50vw, 1.5rem);
-  --space-l:  clamp(1.5rem,  1.30rem + 1.00vw, 2.5rem);
-  --space-xl: clamp(2.5rem,  2.00rem + 2.50vw, 5rem);
+  --spacing-xs: clamp(0.25rem, 0.22rem + 0.15vw, 0.375rem);
+  --spacing-s: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+  --spacing-m: clamp(1rem, 0.90rem + 0.50vw, 1.5rem);
+  --spacing-l: clamp(1.5rem, 1.30rem + 1.00vw, 2.5rem);
+  --spacing-section: clamp(2.5rem, 2.00rem + 2.50vw, 5rem);
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Layout */
-  --content-max: 72rem;
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --nav-height: 4.5rem;
+  --container-content: 72rem;
 }
 
-/* ============ 2. RESET / BASE ============ */
-*, *::before, *::after { box-sizing: border-box; }
+/* ============ 2. BASE ============
+   Kept inside @layer base so Tailwind utilities can still override it. */
+@layer base {
+  :root {
+    --nav-height: 4.5rem;
+  }
 
-html { 
-  -webkit-text-size-adjust: 100%;
-  scroll-snap-type: y mandatory
- }
+  /* the navbar stacks (and gets taller) on narrow screens */
+  @media (max-width: 45rem) {
+    :root {
+      --nav-height: 7rem;
+    }
+  }
 
-body {
-  margin: 0;
-  font-size: var(--step-0);
-  line-height: 1.6;
-  min-height: 100dvh;           /* dvh handles mobile browser toolbars */
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--nav-height); /* snapped sections sit below the sticky nav */
+    scroll-behavior: smooth;
+  }
 
-img, video, svg { max-width: 100%; height: auto; display: block; }
+  body {
+    font-size: var(--text-fluid-0);
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
 
-h1 { font-size: var(--step-4); line-height: 1.1; }
-h2 { font-size: var(--step-3); line-height: 1.15; }
-h3 { font-size: var(--step-2); line-height: 1.2; }
-h4 { font-size: var(--step-1); }
-small { font-size: var(--step--1); }
+  h1 { font-size: var(--text-fluid-4); line-height: 1.1; font-weight: 700; }
+  h2 { font-size: var(--text-fluid-3); line-height: 1.15; font-weight: 700; }
+  h3 { font-size: var(--text-fluid-2); line-height: 1.2; font-weight: 600; }
+  h4 { font-size: var(--text-fluid-1); font-weight: 600; }
+  small { font-size: var(--text-fluid--1); }
 
-/* ============ 3. LAYOUT PRIMITIVES ============ */
-.container {
-  width: min(100% - 2 * var(--gutter), var(--content-max));
-  margin-inline: auto;
-}
+  /* Touch devices: bigger hit targets */
+  @media (pointer: coarse) {
+    button, input, select { min-height: 44px; }
+  }
 
-.section { 
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  padding-block: var(--space-xl);
-  min-height: calc(100dvh - var(--nav-height));
-  outline: 2px dashed #0066cc;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.section > .container { width: min(100% - 2 * var(--gutter), var(--content-max)); }
-
-/* Stack: consistent vertical rhythm */
-.stack > * + * { margin-top: var(--space-m); }
-
-/* Auto-responsive grid: no media queries needed */
-.grid {
-  display: grid;
-  gap: var(--space-m);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-}
-
-/* Flex row that wraps naturally */
-.cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-  align-items: center;
-}
-
-/* Sidebar layout that collapses by itself */
-.with-sidebar { display: flex; flex-wrap: wrap; gap: var(--space-l); }
-.with-sidebar > :first-child { flex: 1 1 16rem; }
-.with-sidebar > :last-child  { flex: 999 1 0; min-inline-size: 60%; }
-
-/* ============ 4. COMPONENT-LEVEL (container queries) ============ */
-.card-wrap { container-type: inline-size; }
-
-.card { display: grid; gap: var(--space-s); padding: var(--space-m); }
-
-@container (min-width: 30rem) {
-  .card { grid-template-columns: 12rem 1fr; }   /* image left, text right */
-}
-
-/* ============ 5. THE ONLY MEDIA QUERIES ============ */
-/* Structural changes only: nav, hero layout, etc. */
-@media (min-width: 48rem) {
-  .nav-toggle { display: none; }
-  .nav-links  { display: flex; gap: var(--space-m); }
-}
-
-/* Touch devices: bigger hit targets */
-@media (pointer: coarse) {
-  button, a.btn, input, select { min-height: 44px; }
-}
-
-/* Respect user preferences */
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  /* Respect user preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
 }
